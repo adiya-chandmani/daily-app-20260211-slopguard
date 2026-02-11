@@ -1,0 +1,28 @@
+[project]
+name = "slopguard"
+version = "0.1.0"
+description = "CLI to detect likely AI-slop in GitHub issues/PRs and generate a maintainer-friendly response."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Daily App Builder" }]
+dependencies = [
+  "typer>=0.12.0",
+]
+
+[project.scripts]
+slopguard = "slopguard.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"slopguard/cli.py" = ["B008"]
+
+[tool.ruff.format]
+quote-style = "double"
